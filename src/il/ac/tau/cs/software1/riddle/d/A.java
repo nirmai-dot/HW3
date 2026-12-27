@@ -1,7 +1,7 @@
 package il.ac.tau.cs.software1.riddle.d;
 
 /**
- * Question 10: change only the arguments of the four calls to setI (marked with "replace").
+- Question 10: change only the arguments of the four calls to setI (marked with "replace").
  */
 public class A {
 
@@ -19,22 +19,22 @@ public class A {
 
 	private static void setTheBs(B b1, B b2, B b3, B b4) {
 		int k = 5;
-		b1.setI(k); // משאירים k (כלומר 5)
+		b1.setI(B.I);
 		for (int j = 0; j < 11; j++) {
 			if (j > b1.getI()
 					&& (j == 2 || j == 3 || j == 5 || j == 7)) {
-				b2.setI(j); //במקום B.I כותבים j (יוצא 7)
+				b2.setI(j);
 				break;
 			}
 		}
 		A a = new A();
-		b3.setI(a.l); // replace, במקום j כותבים a.l (יוצא 7)
+		b3.setI(a.l);
 		a.instanceSetTheBs(b1, b3, b4, k);
 	}
 
 	private void instanceSetTheBs(B b1, B b3, B b4, int k) {
 		if (b3.getI() > b1.getI()) {
-			b4.setI(B.I); // replace, במקום l כותבים B.I (יוצא 2)
+			b4.setI(k);
 		}
 	}
 }
